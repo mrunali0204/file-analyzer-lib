@@ -219,3 +219,142 @@ document.querySelectorAll(".feature-card").forEach((card, i) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
   });
 });
+
+// =========================================
+// 10) Fun effects
+// =========================================
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fx = document.createElement("style");
+fx.textContent = `
+#sky,#party{position:fixed;inset:0;pointer-events:none}
+#sky{z-index:-1}#party{z-index:200}
+.feature-card,.r-card,.preview-card{transition:transform .15s,box-shadow .25s}
+.feature-card:hover,.r-card:hover,.preview-card:hover{box-shadow:0 0 35px #3b82f688}
+#map{width:100%;border-radius:12px;background:#111d31;cursor:crosshair;touch-action:none}
+#sample{margin:14px 0 0;border:0;color:#fff;background:linear-gradient(90deg,#3b82f6,#ec4899)}`;
+document.head.append(fx);
+
+function canvas(id) {
+  const c = document.createElement("canvas");
+  c.id = id;
+  document.body.append(c);
+  const fit = () => { c.width = innerWidth; c.height = innerHeight; };
+  addEventListener("resize", fit);
+  fit();
+  return [c, c.getContext("2d")];
+}
+
+// Floating letters that run away from the mouse
+const mouse = { x: -999, y: -999 };
+addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+if (!calm) {
+  const [sky, pen] = canvas("sky");
+  const dots = Array.from({ length: 70 }, (_, i) => ({ x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight, v: 0.2 + Math.random() * 0.6, ch: "01{};#*&Cc"[i % 10] }));
+  (function drift() {
+    pen.clearRect(0, 0, sky.width, sky.height);
+    pen.font = "16px monospace";
+    for (const d of dots) {
+      const dx = d.x - mouse.x, dy = d.y - mouse.y, gap = Math.hypot(dx, dy);
+      if (gap < 120 && gap > 0) { d.x += (dx / gap) * 4; d.y += (dy / gap) * 4; }
+      d.y -= d.v;
+      if (d.y < 0) { d.y = sky.height; d.x = Math.random() * sky.width; }
+      pen.fillStyle = gap < 160 ? "#f472b6" : "#3b82f655";
+      pen.fillText(d.ch, d.x, d.y);
+    }
+    requestAnimationFrame(drift);
+  })();
+}
+
+// Cards tilt towards the pointer
+function tilt(el) {
+  if (calm) return;
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(600px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.03)`;
+  });
+  el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+}
+document.querySelectorAll(".feature-card,.preview-card").forEach(tilt);
+
+function confetti() {
+  if (calm) return;
+  const [c, pen] = canvas("party");
+  const bits = Array.from({ length: 150 }, (_, i) => ({ x: c.width / 2, y: c.height / 2,
+    dx: (Math.random() - 0.5) * 18, dy: -Math.random() * 16, color: `hsl(${i * 37},90%,60%)` }));
+  let frame = 0;
+  (function fall() {
+    pen.clearRect(0, 0, c.width, c.height);
+    for (const b of bits) {
+      b.x += b.dx; b.y += b.dy; b.dy += 0.4;
+      pen.fillStyle = b.color;
+      pen.fillRect(b.x, b.y, 8, 8);
+    }
+    if (++frame < 110) requestAnimationFrame(fall); else c.remove();
+  })();
+}
+
+// Byte map: one square per byte; point at a square to inspect it
+const mapBox = document.createElement("div");
+mapBox.innerHTML = `<h3>Byte map</h3><p id="fun"></p><canvas id="map"></canvas>
+  <p id="peek">Point at a square to see the byte.</p>`;
+$("r-stats").after(mapBox);
+const map = $("map"), COLS = 64;
+function drawMap() {
+  const bytes = current.bytes.subarray(0, COLS * 40), pen = map.getContext("2d");
+  map.width = COLS * 12;
+  map.height = Math.max(1, Math.ceil(bytes.length / COLS)) * 12;
+  bytes.forEach((b, i) => {
+    const c = String.fromCharCode(b);
+    pen.fillStyle = /[A-Za-z]/.test(c) ? "#3b82f6" : /[0-9]/.test(c) ? "#f59e0b"
+      : b === 32 || (b >= 9 && b <= 13) ? "#22c55e" : "#8b5cf6";
+    pen.fillRect((i % COLS) * 12, Math.floor(i / COLS) * 12, 10, 10);
+  });
+}
+map.addEventListener("pointermove", (e) => {
+  const r = map.getBoundingClientRect();
+  const i = Math.floor(((e.clientY - r.top) / r.height) * map.height / 12) * COLS +
+            Math.floor(((e.clientX - r.left) / r.width) * COLS);
+  const b = current && current.bytes[i];
+  if (b === undefined) return;
+  const shown = b > 32 && b < 127 ? `'${String.fromCharCode(b)}'` : "not printable";
+  $("peek").textContent = `Offset ${i}: value ${b}, hex ${b.toString(16).padStart(2, "0")}, ${shown}`;
+});
+
+function countUp(el) {
+  const final = el.textContent, target = Number(final.replace(/,/g, ""));
+  if (calm || !Number.isInteger(target)) return;
+  const start = performance.now();
+  (function step(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / 900));
+    el.textContent = t < 1 ? Math.round(target * t).toLocaleString() : final;
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+// Run the effects after every analysis
+const plainAnalyze = analyze;
+analyze = function () {
+  plainAnalyze();
+  if (results.hidden) return;
+  drawMap();
+  const words = JSON.parse(report(2)).words;
+  $("fun").textContent = `Reading time: about ${Math.ceil(words / 200)} min. ` +
+    `Blue letters, orange digits, green spaces, purple everything else (first 2,560 bytes).`;
+  results.querySelectorAll(".r-card").forEach(tilt);
+  results.querySelectorAll(".r-card b").forEach(countUp);
+  if (!calm) results.querySelectorAll(".r-row i").forEach((bar) =>
+    bar.animate([{ width: "0" }, { width: bar.style.width }], { duration: 900, easing: "ease-out" }));
+  confetti();
+};
+
+// One-click demo for visitors without a file
+const sample = document.createElement("button");
+sample.id = "sample";
+sample.className = "upload-button";
+sample.textContent = "✨ Try a sample file";
+sample.addEventListener("click", () => choose(new File(
+  ["Hello, recruiter!\nThis engine is written in C and runs in your browser.\n" +
+   "It counts words, letters and 12345 other things. Cool, right?\n"], "demo.txt")));
+dropArea.append(sample);
