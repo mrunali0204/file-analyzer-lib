@@ -1,0 +1,44 @@
+name: Deploy website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+      - name: Build WebAssembly
+        run: |
+          mkdir -p web/wasm
+          emcc -std=gnu11 -O2 -Iinclude src/analyzer.c src/text_analysis.c src/report.c web/wasm_api.c \
+            -sMODULARIZE=1 -sEXPORT_NAME=createAnalyzer -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 \
+            -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=ccall,UTF8ToString,HEAPU8 \
+            -o web/wasm/analyzer.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: publish
+        uses: actions/deploy-pages@v4
+
+
+
+
+
+
+
+
+
+
+
+        
