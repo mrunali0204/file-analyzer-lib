@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="File Analyzer - Analyze your files and explore detailed file statistics.">
+
+    <title>File Analyzer | Smart File Analysis</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span>File<span class="logo-highlight">Analyzer</span></span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#upload" class="nav-button">
+            Analyze File
+        </a>
+
+    </header>
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    Smart File Analysis Platform
+                </div>
+
+                <h1>
+                    Understand Your Files
+                    <span>Like Never Before.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A powerful file analysis platform built with C.
+                    Explore file statistics, text information,
+                    character frequency and detailed reports
+                    through one simple interface.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#upload" class="primary-button">
+                        Start Analyzing
+                        <span>→</span>
+                    </a>
+
+                    <a href="#features" class="secondary-button">
+                        Explore Features
+                    </a>
+
+                </div>
+
+                <div class="hero-info">
+                    <span>✓ Detailed Analysis</span>
+                    <span>✓ Fast Processing</span>
+                    <span>✓ Report Export</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="preview-card">
+
+                    <div class="preview-header">
+
+                        <div>
+                            <span class="preview-label">ANALYSIS PREVIEW</span>
+                            <h3>File Statistics</h3>
+                        </div>
+
+                        <span class="preview-status">● Ready</span>
+
+                    </div>
+
+                    <div class="preview-file">
+
+                        <div class="file-icon">TXT</div>
+
+                        <div>
+                            <h4>sample.txt</h4>
+                            <p>Text Document · 24 KB</p>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-grid">
+
+                        <div class="preview-stat">
+                            <span>Lines</span>
+                            <h2>248</h2>
+                        </div>
+
+                        <div class="preview-stat">
+                            <span>Words</span>
+                            <h2>1,842</h2>
+                        </div>
+
+                        <div class="preview-stat">
+                            <span>Characters</span>
+                            <h2>12.5K</h2>
+                        </div>
+
+                        <div class="preview-stat">
+                            <span>File Size</span>
+                            <h2>24 KB</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="preview-footer">
+                        <span class="footer-dot"></span>
+                        Analysis dashboard preview
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             UPLOAD SECTION
+        ====================================== -->
+
+        <section class="upload-section" id="upload">
+
+            <div class="section-heading">
+
+                <span class="section-tag">GET STARTED</span>
+
+                <h2>Analyze Your File</h2>
+
+                <p>
+                    Upload a file and let File Analyzer
+                    discover what's inside.
+                </p>
+
+            </div>
+
+            <div class="upload-box" id="dropArea">
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <h3>Drop your file here</h3>
+
+                <p>or select a file from your computer</p>
+
+                <label for="fileInput" class="upload-button">
+                    Choose File
+                </label>
+
+                <input type="file" id="fileInput" hidden>
+
+                <p class="upload-note">
+                    Supported formats depend on the analysis engine.
+                </p>
+
+                <div id="fileName" class="selected-file"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FEATURES SECTION
+        ====================================== -->
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-tag">CAPABILITIES</span>
+
+                <h2>Everything You Need to Know</h2>
+
+                <p>
+                    Get meaningful information about your files
+                    with detailed analysis tools.
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">▤</div>
+
+                    <h3>File Statistics</h3>
+
+                    <p>
+                        Discover total lines, words,
+                        characters and file size.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">Aa</div>
+
+                    <h3>Text Analysis</h3>
+
+                    <p>
+                        Explore alphabets, digits,
+                        whitespace and special characters.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">◉</div>
+
+                    <h3>Frequency Analysis</h3>
+
+                    <p>
+                        Understand word frequency
+                        and character distribution.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⇄</div>
+
+                    <h3>File Comparison</h3>
+
+                    <p>
+                        Compare file properties
+                        and analyze differences.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">▥</div>
+
+                    <h3>Visual Reports</h3>
+
+                    <p>
+                        View organized statistics
+                        and graphical representations.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">↓</div>
+
+                    <h3>Export Reports</h3>
+
+                    <p>
+                        Export your analysis
+                        into TXT, CSV and JSON formats.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT SECTION
+        ====================================== -->
+
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span class="section-tag">ABOUT THE PROJECT</span>
+
+                <h2>
+                    Powered by C.
+                    <span>Designed for Everyone.</span>
+                </h2>
+
+                <p>
+                    File Analyzer is a modular file analysis
+                    project built using the C programming
+                    language. Its analysis engine is designed
+                    for reusable, efficient file processing
+                    and is integrated into a browser interface
+                    using WebAssembly.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span>File<span class="logo-highlight">Analyzer</span></span>
+        </div>
+
+        <p>
+            Built with C and WebAssembly.
+        </p>
+
+        <p class="copyright">
+            © 2026 File Analyzer. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

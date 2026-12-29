@@ -1,0 +1,4 @@
+Hello world!
+This is a sample file for File Analyzer.
+Hello again, world 2026.
+
